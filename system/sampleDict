@@ -1,0 +1,43 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      sampleDict;
+}
+
+internalVelocity{
+    type            sets;  // 必须指定类型
+    libs            ("libutilityFunctionObjects.so");
+    enabled         true;
+    writeControl    timeStep;
+    writeInterval   1;
+
+    interpolationScheme cellPoint; // 插值方式
+
+    setFormat csv; // 输出格式，可选raw, gnuplot, csv等
+    fields (U); // 需要采样的物理量，如压力p和速度U
+
+    sets
+    (
+        boxSample_U
+        {
+            type    boxUniform; // 采样类型：均匀分布
+            axis    xyz; // 坐标轴方向
+            box     (0 0 0) (5 0.01 2); // 采样区域的对角点坐标
+
+            nPoints (250 2 100); // 采样点数量
+        }
+
+        // interpolatedData
+        // {
+        //     type        cloud;  // 必须指定类型
+        //     points (
+        //         #include "xyz_points.csv"// 加载点集文件，若不在constant文件夹内需指定点（集）云文件路径
+        //     );
+        //     axis        xyz;  // 指定点集的轴
+        //     ordered     true;
+        // }
+    );
+
+}
